@@ -63,6 +63,95 @@
       </div>
     </section>
 
+    <!-- Slider Section -->
+    <section class="py-16 bg-white">
+      <div class="max-w-6xl mx-auto px-6">
+        <h2
+          class="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-800"
+        >
+          Image Slider
+        </h2>
+
+        <!-- Slider Container -->
+        <div class="relative bg-gray-200 rounded-lg overflow-hidden shadow-lg">
+          <!-- Slides -->
+          <div class="relative h-96 md:h-[500px]">
+            <!-- Slide 1 -->
+            <div class="slide fade absolute w-full h-full">
+              <img
+                src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&h=500&fit=crop"
+                alt="Slide 1"
+                class="w-full h-full object-cover"
+              />
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="slide fade absolute w-full h-full hidden">
+              <img
+                src="https://images.unsplash.com/photo-1495616811223-4d98c6e9c869?w=1200&h=500&fit=crop"
+                alt="Slide 2"
+                class="w-full h-full object-cover"
+              />
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="slide fade absolute w-full h-full hidden">
+              <img
+                src="https://images.unsplash.com/photo-1464207687429-7505649dae38?w=1200&h=500&fit=crop"
+                alt="Slide 3"
+                class="w-full h-full object-cover"
+              />
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="slide fade absolute w-full h-full hidden">
+              <img
+                src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=1200&h=500&fit=crop"
+                alt="Slide 4"
+                class="w-full h-full object-cover"
+              />
+            </div>
+
+            <!-- Previous Button -->
+            <button
+              onclick="changeSlide(-1)"
+              class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-75 hover:bg-opacity-100 text-black w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition z-10"
+            >
+              ❮
+            </button>
+
+            <!-- Next Button -->
+            <button
+              onclick="changeSlide(1)"
+              class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-75 hover:bg-opacity-100 text-black w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition z-10"
+            >
+              ❯
+            </button>
+          </div>
+
+          <!-- Dots for Navigation -->
+          <div class="flex justify-center gap-2 py-4 bg-gray-100">
+            <span
+              class="dot cursor-pointer h-3 w-3 rounded-full bg-blue-600"
+              onclick="currentSlide(1)"
+            ></span>
+            <span
+              class="dot cursor-pointer h-3 w-3 rounded-full bg-gray-400"
+              onclick="currentSlide(2)"
+            ></span>
+            <span
+              class="dot cursor-pointer h-3 w-3 rounded-full bg-gray-400"
+              onclick="currentSlide(3)"
+            ></span>
+            <span
+              class="dot cursor-pointer h-3 w-3 rounded-full bg-gray-400"
+              onclick="currentSlide(4)"
+            ></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Footer -->
     <footer class="bg-gray-900 text-white py-6">
       <div
@@ -77,5 +166,64 @@
         </div>
       </div>
     </footer>
+
+    <style>
+      .fade {
+        animation: fade 0.5s;
+      }
+
+      @keyframes fade {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .dot.active {
+        @apply bg-blue-600;
+      }
+    </style>
+
+    <script>
+      let slideIndex = 1;
+      showSlide(slideIndex);
+
+      function changeSlide(n) {
+        showSlide((slideIndex += n));
+      }
+
+      function currentSlide(n) {
+        showSlide((slideIndex = n));
+      }
+
+      function showSlide(n) {
+        const slides = document.getElementsByClassName("slide");
+        const dots = document.getElementsByClassName("dot");
+
+        if (n > slides.length) {
+          slideIndex = 1;
+        }
+        if (n < 1) {
+          slideIndex = slides.length;
+        }
+
+        for (let i = 0; i < slides.length; i++) {
+          slides[i].classList.add("hidden");
+        }
+        for (let i = 0; i < dots.length; i++) {
+          dots[i].classList.remove("active");
+        }
+
+        slides[slideIndex - 1].classList.remove("hidden");
+        dots[slideIndex - 1].classList.add("active");
+      }
+
+      // Auto-slide every 5 seconds
+      setInterval(() => {
+        changeSlide(1);
+      }, 5000);
+    </script>
   </body>
 </html>
