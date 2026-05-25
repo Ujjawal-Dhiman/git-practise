@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tailwind Practice</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+
+  <body class="bg-gray-100">
+    <!-- Header -->
+    <header class="bg-white shadow-md">
+      <div
+        class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between"
+      >
+        <!-- Logo -->
+        <h1 class="text-2xl font-bold text-blue-600">Logo</h1>
+
+        <!-- Nav -->
+        <nav class="hidden md:flex gap-6 text-gray-700 font-medium">
+          <a href="#" class="hover:text-blue-600">Home</a>
+          <a href="#" class="hover:text-blue-600">About</a>
+          <a href="#" class="hover:text-blue-600">Services</a>
+          <a href="#" class="hover:text-blue-600">Contact</a>
+        </nav>
+
+        <!-- Button -->
+        <button
+          class="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700"
+        >
+          Login
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="min-h-[80vh] flex items-center justify-center">
+      <div class="text-center px-6">
+        <h2 class="text-4xl md:text-6xl font-bold text-gray-800 mb-6">
+          Build Websites with Tailwind CSS
+        </h2>
+
+        <p class="text-gray-600 text-lg max-w-2xl mx-auto mb-8">
+          Practice responsive layouts, utility classes, flexbox, grid and more
+          using Tailwind CSS.
+        </p>
+
+        <div class="flex justify-center gap-4">
+          <button
+            class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700"
+          >
+            Get Started
+          </button>
+
+          <button
+            class="border border-gray-400 px-6 py-3 rounded-lg hover:bg-gray-200"
+          >
+            Learn More
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-6">
+      <div
+        class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4"
+      >
+        <p>© 2026 Your Website. All rights reserved.</p>
+
+        <div class="flex gap-5">
+          <a href="#" class="hover:text-blue-400">Facebook</a>
+          <a href="#" class="hover:text-blue-400">Instagram</a>
+          <a href="#" class="hover:text-blue-400">Twitter</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
